@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Tier List Maker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas for image export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="app-background"></div>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-area">
+                <h1><i class="fa-solid fa-layer-group"></i> TierMaker Pro</h1>
+            </div>
+            <div class="controls-area">
+                <button id="add-tier-btn" class="btn primary"><i class="fa-solid fa-plus"></i> Add Tier</button>
+                <div class="dropdown">
+                    <button class="btn secondary" id="settings-btn"><i class="fa-solid fa-gear"></i> Options</button>
+                    <div class="dropdown-content">
+                        <button id="export-img-btn"><i class="fa-solid fa-image"></i> Export Image</button>
+                        <button id="save-btn"><i class="fa-solid fa-file-arrow-down"></i> Save Project</button>
+                        <label for="import-file" class="dropdown-item"><i class="fa-solid fa-file-arrow-up"></i> Load
+                            Project</label>
+                        <input type="file" id="import-file" style="display: none;" accept=".json">
+                        <button id="reset-btn" class="danger"><i class="fa-solid fa-trash-can"></i> Reset All</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="tier-section">
+            <div id="capture-area">
+                <div id="tier-list-container">
+                    <!-- Tiers will be injected here via JS -->
+                </div>
+            </div>
+        </section>
+
+        <section class="bank-section">
+            <div class="bank-header">
+                <h2>Card Bank</h2>
+                <div class="bank-controls">
+                    <input type="file" id="image-upload" multiple accept="image/*" style="display: none;">
+                    <button id="upload-btn" class="btn accent"><i class="fa-solid fa-cloud-arrow-up"></i> Upload
+                        Images</button>
+                    <button id="add-text-btn" class="btn secondary"><i class="fa-solid fa-font"></i> Add Text
+                        Card</button>
+                </div>
+            </div>
+            <div id="bank-container" class="card-container drop-zone">
+                <!-- Unranked cards go here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Custom Color Picker Popover -->
+
+
+    <!-- Edit Card Modal -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Card</h3>
+                <button id="modal-close" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="card-text-input">Card Text</label>
+                    <input type="text" id="card-text-input" placeholder="Enter text...">
+                </div>
+                <div class="form-group">
+                    <label for="card-color-input">Card Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="card-color-input">
+                        <span id="color-value">#4a4a55</span>
+                    </div>
+                </div>
+                <div class="preview-area">
+                    <label>Preview</label>
+                    <div id="card-preview" class="tier-card text-card">Preview</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-delete-btn" class="btn danger-outline">Delete Card</button>
+                <button id="modal-save-btn" class="btn primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates for JS -->
+    <template id="tier-row-template">
+        <div class="tier-row" draggable="false">
+            <div class="tier-label" contenteditable="true" spellcheck="false">Label</div>
+
+            <div class="tier-content drop-zone"></div>
+            <div class="tier-controls">
+                <button class="tier-btn move-up" title="Move Up"><i class="fa-solid fa-chevron-up"></i></button>
+                <button class="tier-btn move-down" title="Move Down"><i class="fa-solid fa-chevron-down"></i></button>
+                <div class="settings-wrapper" style="position: relative; flex: 1; display: flex;">
+                    <button class="tier-btn settings" title="Change Color"><i class="fa-solid fa-palette"></i></button>
+                    <input type="color" class="tier-color-input"
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; padding: 0; margin: 0; border: none;">
+                </div>
+                <button class="tier-btn clear-row" title="Clear Row"><i class="fa-solid fa-eraser"></i></button>
+                <button class="tier-btn remove-row" title="Delete Row"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
