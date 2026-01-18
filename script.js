@@ -82,12 +82,10 @@ document.addEventListener("DOMContentLoaded", () => {
     removeRowBtn.addEventListener("click", () => deleteTier(row));
 
     clearBtn.addEventListener("click", () => {
-      if (confirm("Clear all cards in this tier?")) {
-        Array.from(contentEl.children).forEach((c) =>
-          bankContainer.appendChild(c),
-        );
-        saveState();
-      }
+      Array.from(contentEl.children).forEach((c) =>
+        bankContainer.appendChild(c),
+      );
+      saveState();
     });
 
     // Color Picker Logic
@@ -245,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modalDeleteBtn.addEventListener("click", () => {
       if (!currentEditCardId) return;
       const card = document.getElementById(currentEditCardId);
-      if (card && confirm("Are you sure you want to delete this card?")) {
+      if (card) {
         card.remove();
         saveState();
         closeModal();
@@ -275,13 +273,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function deleteTier(row) {
-    if (confirm("Delete this tier row? Cards will be moved to bank.")) {
-      const content = row.querySelector(".tier-content");
-      const cards = Array.from(content.children);
-      cards.forEach((card) => bankContainer.appendChild(card));
-      row.remove();
-      saveState();
-    }
+    const content = row.querySelector(".tier-content");
+    const cards = Array.from(content.children);
+    cards.forEach((card) => bankContainer.appendChild(card));
+    row.remove();
+    saveState();
   }
 
   // --- Drag and Drop ---
@@ -357,10 +353,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     resetBtn.addEventListener("click", () => {
-      if (confirm("Reset everything?")) {
-        localStorage.clear();
-        location.reload();
-      }
+      localStorage.clear();
+      location.reload();
     });
 
     saveBtn.addEventListener("click", () => {
